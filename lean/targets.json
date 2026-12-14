@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-190450-F816-ConjugacyIsDecidableInQuotientsByCosetRelators",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "564a9e9f410908dd1b3dbe57596c95d2256a5c7e418d0a1dc6ac4270ec85c564",
+      "source": {
+        "revision": "cba4d81123529298c1345fad78930412fac3e219",
+        "path": "README.md",
+        "sha256": "efb2b54cf6caacaf7acaa1dfe3e93db5f9bda43879d66cc1d2bedac918d93f3e",
+        "authors": [
+          "Fırat Ateş"
+        ],
+        "locator": "Section Seven, the final question of Problem Seven dot Four, page thirty-three",
+        "prior_credit": "Fırat Ateş posed the quotient question and gave the equivalent HNN presentation used to specify the quotient."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every choice of the data below and every set of relators $R\\subseteq F(X)$, does the conjugacy problem in $M_R$ admit a decision algorithm? For the fixed quotient, the algorithm must halt on every pair of words in a finite generating alphabet and answer whether their images in $M_R$ are conjugate.",
+          "title": "Decidability of conjugacy in quotients by coset-generator relators",
+          "value": "The question asks which general decidability guarantee holds for conjugacy after imposing relations among the coset generators of these HNN extensions."
+        },
+        "zh": {
+          "statement": "对以下每组数据和每个关系集合 $R\\subseteq F(X)$，商群 $M_R$ 的共轭问题是否可判定？对固定的商群，判定算法必须在有限生成字母表上的任意一对词上停机，并判定这两个词在 $M_R$ 中的像是否共轭。",
+          "title": "陪集生成元关系所定义的商群的共轭可判定性",
+          "value": "该问题检验给这类 HNN 扩张的陪集生成元施加关系后，能否对所得商群的共轭问题给出普遍的可判定性结论。"
+        }
+      }
+    }
+  }
 }
