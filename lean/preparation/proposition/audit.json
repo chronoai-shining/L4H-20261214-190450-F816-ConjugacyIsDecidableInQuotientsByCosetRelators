@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "秩零分支没有符合条件的子群。m = 2 满足严格下界。H 与 K 可以相同。",
+      "clause": "base-group-and-associated-subgroups",
+      "conclusion": "第 7.4 题中 K 写作 ρ(H)。Lean 中 ρ 的满射性保证 K 正是像子群，等指数条件逐边明示。",
+      "definitions": "FreeGroup (Fin rank) 是带 rank 个基元素的自由群。Subgroup.index 取陪集类型的自然数基数，无限时取零，因此等于 m > 1 明确要求有限指数。取逆元在左右陪集之间给出双射，计数与论文的右陪集约定相同。",
+      "dependencies": "使用有限自由基分类、子群类型间的 MulEquiv 和 Mathlib 的 Subgroup.index。",
+      "hypotheses": "任意有限生成自由群可通过选取有限自由基写成这一形式。通过同构搬运子群、ρ 和以下全部数据，保留指数和共轭关系。",
+      "nonvacuity": "令 G 为无限循环群、H = K = ⟨z^m⟩，以恒等同构作 ρ，即得每个 m > 1 的例子。",
+      "quantifiers": "rank 和 m 遍历自然数，在 1 < m 下遍历 G 的子群 H、K 和乘法同构 ρ，随后要求 H.index = m 和 K.index = m。",
+      "scope_and_credit": "README 第 13 行首句对应 Target 第 4 至 7 行。条件来自 Ateş 的问题 7.4 开头。https://arxiv.org/pdf/2612.18299v1#page=33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "g = 1 时等变式给出 κ(h) = ρ(h)。给定 H 和 K 的右横断集并使单位陪集的代表均为 1，可以自由配对其余陪集的代表。",
+      "clause": "normalized-equivariant-bijection",
+      "conclusion": "Lean 的数据给出论文的可容许双射族。反向对论文的可容许双射族取 κ = θ_{H}，余循环给出 κ(1) = 1 与式 (9)。取 g = 1 见 κ 在 H 上的限制为 ρ。",
+      "definitions": "κ 是基态输出。以 θ_{Ha}(g) = κ(a)⁻¹κ(ag) 定义各状态的输出。若把 a 改为 ha，则 κ(ha) = ρ(h)κ(a) 且 κ(hag) = ρ(h)κ(ag)，两个 ρ(h) 消去。",
+      "dependencies": "用右陪集分解的唯一性、等变性、群消去律和论文式 (1)、(9)。",
+      "hypotheses": "各 θ 是左乘、κ 和再左乘的复合，故都是双射。对任何 a、u、v，θ_{Ha}(u)θ_{Hau}(v) 中 κ(au) 及其逆元消去，得到 θ_{Ha}(uv)。",
+      "nonvacuity": "等指数允许把 H 和 K 的右横断集逐一配对。若 t 与 s 配对，则 κ(ht) = ρ(h)s 给出所需双射。单位陪集配对保证归一化。",
+      "quantifiers": "在每组 H、K、ρ 下，遍历所有 κ : G ≃ G，对每个 h ∈ H 及 g ∈ G 要求等变式，同时要求 κ(1) = 1。",
+      "scope_and_credit": "README 第 13 行次句对应 Target 第 8 至 9 行。Ateş 在第 1 节式 (9) 给出这种等价描述，并引用其先前论文的定理 2.11。https://arxiv.org/pdf/2612.18299v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t 可以把 H 编在任意位置，并可用任意 h ∈ H 作为该陪集的代表。在 HNN 表示中 κ(h)⁻¹yh = ρ(h)⁻¹yh = y。",
+      "clause": "right-coset-generators",
+      "conclusion": "重新编号诱导自由群的基置换，任意 R 可沿此置换搬运。更换同一陪集的代表给出相同的商群中的陪集生成元。",
+      "definitions": "g(t_i)⁻¹ ∈ H 等价于 g = h t_i 对某个 h ∈ H 成立，也等价于 Hg = Ht_i。Fin m 与 X 的双射诱导 FreeGroup (Fin m) 与 F(X) 的同构。",
+      "dependencies": "使用右陪集判据、有限横断集与自由群的泛性质。代表元无关性由命题 2.1 的关系给出。",
+      "hypotheses": "若两个编号表示同一陪集，令 g 为其中一个代表就与存在唯一性矛盾。存在部分保证遍历陪集。指数等式保证可以选出这样的 t。",
+      "nonvacuity": "G = ⟨z⟩ 且 H = ⟨z^m⟩ 时，令 t_i = z^i 即满足存在唯一性。",
+      "quantifiers": "t 遍历从 Fin m 到 G 的函数，对每个 g ∈ G 恰有一个 i 满足 g(t_i)⁻¹ ∈ H。由此每个右陪集都恰有一个编号。",
+      "scope_and_credit": "README 第 15 行首句对应 Target 第 10 至 11 行，编号随后用于第 12、17 行。每陪集一生成元来自 Ateş 第 1 节。https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "R 可为空、包含单位元、由 X 的所有生成元组成或为无限集。空集回到同题前一句所问的 HNN 扩张。",
+      "clause": "arbitrary-relator-sets",
+      "conclusion": "冻结题要求每个允许商群的共轭关系可判定。有限表示、递归可枚举性以及作用平凡均不构成 R 的附加前提。",
+      "definitions": "R 是陪集生成元及其逆元组成的自由群中的元素集合。经编号同构，任一 R 与 F(X) 的一个子集一一对应。",
+      "dependencies": "使用自由群基的编号同构及论文第 3 节对附加关系的定义。",
+      "hypotheses": "题域只要求 R 是一个子集。第 3 节开头如此定义 M_R，第 5 节开头明确写出任意 R 的设定，第 7.4 题后紧接着也称相关结构结果适用于任何关系集。",
+      "nonvacuity": "任意合法输入都允许选择 R = ∅ 或 R = X。原实施件中的反例使用有限的 R = X。",
+      "quantifiers": "对每组已固定的底群、子群、同构、κ 和横断集，∀ R 遍历自由群 FreeGroup (Fin m) 的全部子集。判定器的存在量词在此之后。",
+      "scope_and_credit": "README 第 5 行的全称范围对应 Target 第 12 行。任意 R 的依据见 Ateş 第 3 节、第 5 节及问题 7.4 后一段。https://arxiv.org/pdf/2612.18299v1#page=6 https://arxiv.org/pdf/2612.18299v1#page=18 https://arxiv.org/pdf/2612.18299v1#page=33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "代表元改为 h t_i 时，κ(h t_i)⁻¹y h t_i = κ(t_i)⁻¹ρ(h)⁻¹y h t_i = κ(t_i)⁻¹y t_i。即使横断集未选 1 作代表，单位陪集也仍对应 y。",
+      "clause": "relative-and-hnn-presentations",
+      "conclusion": "反向在相对表示取起始代表 a = 1，得到 x_{Hg} = κ(g)⁻¹ · x_H · g。再取 g = h ∈ H 得 x_H h x_H⁻¹ = ρ(h)。两个代换在各生成元上互逆，故给出命题 2.1 的同构。",
+      "definitions": "includeBase 把自由基映入 some 字母，stable 是 y。includeCosets 将 x_{Ht_i} 送到 κ(t_i)⁻¹yt_i。每个 HNN 关系词等于单位元恰好表达 yhy⁻¹ = ρ(h)。",
+      "dependencies": "使用 FreeGroup.lift 的泛性质、式 (9) 和命题 2.1 的显式互逆代换。",
+      "hypotheses": "给定 t_i g = h t_j，有 θ_{Ht_i}(g) = κ(t_i)⁻¹ρ(h)κ(t_j)。代入 README 关系，两边分别为 κ(t_i)⁻¹yh t_j 与 κ(t_i)⁻¹ρ(h)y t_j，约去公共因子得到 HNN 关系。",
+      "nonvacuity": "在循环群恒等数据中，代换给出 x_{Hz^i} = z⁻ⁱy z^i，且 y 与 z^m 交换，具体实现相对表示。",
+      "quantifiers": "Words 有一个对应每个自由基元素的 some 字母和一个 none 字母。hnnRelators 为各 h ∈ H 收集一个关系词，includeCosets 的定义遍历 i ∈ Fin m。",
+      "scope_and_credit": "README 第 15 行末两句至第 16 行对应 Target 第 13 至 22 行。显式生成元公式由 Ateş 在命题 2.1 中证明，文中说明与 Lawson 和 Wallis 的早期定理的关系。https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "R 为空或只含单位元时，N = A。若附加关系令底群生成元的像失去单射性，Words/N 仍按同一定义构造。",
+      "clause": "normal-closure-in-the-ambient-group",
+      "conclusion": "N/A 是 M 中 R 的正规闭包，由第三同构定理得 Words/N ≅ M_R。取整个 Words 中的正规闭包使 R 的共轭后果覆盖整个 M。",
+      "definitions": "令 A 为 HNN 关系的正规闭包，令 π 为 Words 到 Words/A 的商映射。Words/A 与 M 同构，π 将 includeCosets '' R 送至 M 中的附加关系。",
+      "dependencies": "使用 Subgroup.normalClosure、正规闭包的泛性质、满射下正规闭包的传递及第三同构定理。",
+      "hypotheses": "商映射满射，因此 Words 中正规闭包的像是在 Words/A 中对相应像取的正规闭包。N 包含 A。",
+      "nonvacuity": "在循环群恒等数据中选 R = X，消去 y 后 HNN 关系变成恒等式，商群为原循环群。这个实例用到了 R 的像和原 HNN 关系在同一个正规闭包内。",
+      "quantifiers": "对已固定的所有数据，N 对全体 HNN 关系与 includeCosets '' R 的并集取正规闭包。最终在 Words/N 中求值和检验共轭。",
+      "scope_and_credit": "README 第 17 行对应 Target 第 23 行，并由第 29 至 30 行的商映射使用。定义来源为 Ateş 第 3 节开头。https://arxiv.org/pdf/2612.18299v1#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "所有越界编号都表示 y 或 y⁻¹，取向仍由奇偶性区分。空词的积是单位元。若某些字母在商中相等或平凡，转换仍逐字保持值。",
+      "clause": "finite-word-encoding",
+      "conclusion": "对编码列表的全覆盖与有限生成字母表上的词判定等价。若另选固定有限生成系，可将每个生成元及其逆元预先选取一个等值词，再逐字作可计算代换，因此共轭可判定性与生成系选择无关。",
+      "definitions": "令 i = code / 2，奇偶性决定正字或逆字。i < rank 时取基字母 i，否则取 y。标准编码用 2i 和 2i + 1 编基字母及其逆，用 2rank 和 2rank + 1 编 y 及其逆。",
+      "dependencies": "使用自然数除法和余数、有限列表映射及求积、自由基加稳定字的生成性与商映射的满射性。",
+      "hypotheses": "将任意 code 化为 2 min(code / 2, rank) + code % 2 可计算且保持所指字母。有限字母词可逐项编码为这些自然数。两种转换都保持词求值。",
+      "nonvacuity": "秩一时标准编码为 0、1、2、3，依次表示 z、z⁻¹、y、y⁻¹，每个商群元素都有这些字组成的代表词。",
+      "quantifiers": "letter 对每个自然数编码有定义。evaluate 对每个有限自然数列表有定义，包括空列表，逐项按输入次序取积后映入商群。",
+      "scope_and_credit": "README 第 5 行的有限字母表用语对应 Target 第 24 至 30 行。自然数编码属于冻结形式化。生成系来自 Ateş 的命题 2.1。https://arxiv.org/pdf/2612.18299v1#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 v 为空词，测试即化为字问题。取 u = v，单位元作共轭元。商为平凡群时常真函数满足结论。",
+      "clause": "conjugacy-decision-per-quotient",
+      "conclusion": "正确性当且仅当给出健全性及完备性。词编码的双向可计算转换把任一判定程序传到另一种输入表示。与单位元共轭等价于等于单位元，所以任何这样的程序也能判定同一商群的字问题。",
+      "definitions": "Computable 配合总的 Bool 值函数表达每个输入上停机。返回真当且仅当存在 c 使 c evaluate(u) c⁻¹ = evaluate(v)。返回假恰在该存在命题不成立时。",
+      "dependencies": "用 Computable 对列表词对的布尔可计算性、同构下共轭不变性及单位元的共轭类为单点。",
+      "hypotheses": "程序的输入只有词对，输出一个布尔值。词在商群中的求值与共轭元的存在性用来陈述正确性，Words/N 与 M_R 的同构保持这一关系。",
+      "nonvacuity": "循环群恒等数据且 R = X 时，商为无限循环群，比较两个词的指数和即给出具体程序。实施件的有限关系反例说明该存在性随固定商群改变。",
+      "quantifiers": "固定全部群数据及 R 后存在一个 decider。同一个 decider 必须对任意 u、v 正确。共轭元的存在量词在每对输入的正确性等式内，取遍整个 Words/N。",
+      "scope_and_credit": "README 第 5 行对应 Target 第 31 至 35 行。算法规格展开 Ateş 的第 7.4 题末句，布尔型和词对编码是冻结 Target 的形式化选择。https://arxiv.org/pdf/2612.18299v1#page=33",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "302fc0c49316e0258d25b700efb37a68329b2c2bc4a68954ccbe39c5cce3edc9",
+  "repository": "lean4human/L4H-20261214-190450-F816-ConjugacyIsDecidableInQuotientsByCosetRelators",
+  "reviewer_operation": "site-review-cjFteX9FpMwQPSipe3lCT22hwNeZnzqw88g_N_idcO0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定管理详情、审查坐标与永久题号 L4H-20261214-190450-F816-ConjugacyIsDecidableInQuotientsByCosetRelators 一致，修订为 1，提交为 cba4d81123529298c1345fad78930412fac3e219。冻结 README 第 1、5、9、13 至 17 行与原发布请求及登记内容的英文标题、题面、来源和假设逐字一致。中英文翻译及作者、引用、归功与原请求一致，登记仅为翻译补入学科元数据。冻结 Target 与原实施件及两份 JSON 中解码后的 Lean 源文本逐字节一致，含末尾换行，SHA-256 为 564a9e9f410908dd1b3dbe57596c95d2256a5c7e418d0a1dc6ac4270ec85c564。PDF、发布请求和公式渲染文件的 SHA-256 分别与来源坐标及实施记录相符，关联档案列出的四个固定文件也逐项核对了 SHA-256 和 Git blob。\n\nPDF 页眉及首页署名为 Fırat Ateş，首页标为 arXiv:2612.18299v1、2026 年 12 月 11 日。第 33 页问题 7.4 先限定有限生成自由群与相同有限指数 m > 1 的子群间同构，先问未加关系的 HNN 扩张，再以 “What about the quotients M_R studied in this paper?” 提出本题。第 2 页式 (1)、(2)、(9) 补足可容许双射、输出公式及相对表示，第 5 至 6 页命题 2.1 给出稳定字和生成元代换，第 6 页第 3 节以任意 R ⊆ F(X) 定义 M_R，并明确在 M 中取正规闭包。第 18 页第 5 节开头明说任意关系集。第 33 页问题之后再次说明命题 3.2 和定理 5.1 适用于任何关系集。那些结构定理的附加条件用于推出特定结构，M_R 的定义对任意 R 成立。空关系集恢复前问，商群子问还要求所有非空关系集的情形。登记的四条参考文献逐项对应末句、输出公式、HNN 表示、商定义。https://arxiv.org/pdf/2612.18299v1#page=1 https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=6 https://arxiv.org/pdf/2612.18299v1#page=18 https://arxiv.org/pdf/2612.18299v1#page=33\n\n问题的提出和命题 2.1 的显式表示归功于 Ateş。论文以 Lawson 和 Wallis 的定理为更一般的背景，并在式 (9) 引用 Ateş 先前工作。open-as-of 记录论文第一版提出问题的时点。登记的 priorCredit 与论文和实施件吻合。固定 Trureturing 声明 problem7_3 的结论是位移属于正规核及基态保持陪集，适用的是问题 7.3。冻结的第 7.4 题末句在所给实施材料中有一份书面反例归约，该归约使用 Novikov–Boone 定理。供给材料中相应 Lean 否证仍缺不可判定字问题实例、商表示等价和不可判定性归约的固定声明。本审查依据静态源码和数学推导。https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=33 https://github.com/the-omega-institute/trureturing/blob/b0a0922e8f7ac7633accb1c3c1a2d423ed538588/D5/S3/FiniteGroups/CosetActions/AtesProblem73.lean#L42\n\n书面否定论证可在冻结量词下核对。设 P = ⟨a₁,…,a_d | w₁,…,w_k⟩ 是字问题不可判定的有限表示群，由 Novikov–Boone 定理取得，且可令 k ≥ 1。取 m = k+1，G = F(a₁,…,a_d,z)，令 H 为 G 到 C_m 的满射的核，映 z 到生成元、映每个 a_j 到单位元。令 K = H，ρ = id_H，横断集为 z^i（0 ≤ i ≤ k）。记 w₀ = 1。每个 w_i ∈ H，故 κ(h z^i) = h w_i z^i 在每个右陪集上双射，并满足所需等变性和 κ(1) = 1。取 R = X，单位陪集关系先给 y = 1，其余关系词 x_{Hz^i} = z⁻ⁱw_i⁻¹ y z^i 各化为 w_i = 1。原 HNN 关系在 y = 1 且 ρ = id_H 下成为恒等式，所得 M_R ≅ P ∗ ℤ。由自由积正规形，P 嵌入 P ∗ ℤ。若该商群有共轭判定程序，输入 a_j 上的词及空词即可判定该词在 P 中是否等于单位元，矛盾。反例的关系集有限且非空。审查结论核定题面忠实度及归功，书面推导给出该全称命题的数学否定。\n\n格式与用户给定的第 7.3 题参考证据及其指向的 Daugherty 猜想 6.2 实际接受样例同构。样例审核回执为 HTTP 200，复读状态为 submitted，披露回执为 accepted。将样例去除 agentDisclosure 后，按键排序的紧凑 UTF-8 JSON 的 SHA-256 为 315e6207c6f9007c65900b42a7ed421fe0b8058528718f75389f63854738e383，与披露回执的 requestDigest 相同。依照固定 ProblemReviewInput 契约，审核请求主体使用 revision、sourceRevision、targetDigest、proposal 与 audit。证据文件沿样例另带 agentDisclosure。双语 reading 各含三项纯文字，八组引文逐字截取冻结 README 与 Target，审计按相同编号逐项给出 matches。",
+  "source_digest": "efb2b54cf6caacaf7acaa1dfe3e93db5f9bda43879d66cc1d2bedac918d93f3e",
+  "target_id": "proposition"
+}
