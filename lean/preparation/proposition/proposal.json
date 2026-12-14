@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finitely generated free group, and let $\\rho\\colon H\\to K$ be an isomorphism between subgroups of $G$ of the same finite index $[G:H]=[G:K]=m>1$.",
+      "id": "base-group-and-associated-subgroups",
+      "lean_fragment": "  ∀ (rank m : ℕ), 1 < m →\n    let G := FreeGroup (Fin rank)\n    ∀ (H K : Subgroup G) (ρ : H ≃* K),\n      H.index = m → K.index = m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose a bijection $\\kappa\\colon G\\to G$ with $\\kappa(1)=1$ and $\\kappa(hg)=\\rho(h)\\kappa(g)$ for all $h\\in H$ and $g\\in G$.",
+      "id": "normalized-equivariant-bijection",
+      "lean_fragment": "      ∀ (κ : G ≃ G), κ 1 = 1 →\n        (∀ (h : H) (g : G), κ ((h : G) * g) = (ρ h : G) * κ g) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X=\\{x_{Ha}\\mid Ha\\in H\\backslash G\\}$ have one generator per right coset, and let $F(X)$ be the free group on $X$.",
+      "id": "right-coset-generators",
+      "lean_fragment": "        ∀ (t : Fin m → G),\n          (∀ g : G, ∃! i : Fin m, g * (t i)⁻¹ ∈ H) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every choice of the data below and every set of relators $R\\subseteq F(X)$",
+      "id": "arbitrary-relator-sets",
+      "lean_fragment": "          ∀ (R : Set (FreeGroup (Fin m))),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The admissible output maps are $\\theta_{x_{Ha}}(g)=\\kappa(a)^{-1}\\kappa(ag)$. Define $M$ by adjoining $X$ to $G$ with the relations\n$$x_{Ha}g=\\theta_{x_{Ha}}(g)x_{Hag}\\qquad(a,g\\in G).$$",
+      "id": "relative-and-hnn-presentations",
+      "lean_fragment": "            let Words := FreeGroup (Option (Fin rank))\n            let includeBase : G →* Words :=\n              FreeGroup.lift (fun i => FreeGroup.of (some i))\n            let stable : Words := FreeGroup.of none\n            let includeCosets : FreeGroup (Fin m) →* Words :=\n              FreeGroup.lift (fun i =>\n                (includeBase (κ (t i)))⁻¹ * stable * includeBase (t i))\n            let hnnRelators : Set Words :=\n              {w | ∃ h : H,\n                w = stable * includeBase (h : G) * stable⁻¹ * (includeBase (ρ h : G))⁻¹}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $R\\subseteq F(X)$, let $M_R=M/\\langle\\!\\langle R\\rangle\\!\\rangle_M$, where the normal closure is taken in $M$.",
+      "id": "normal-closure-in-the-ambient-group",
+      "lean_fragment": "            let N := Subgroup.normalClosure (hnnRelators ∪ (includeCosets '' R))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "on every pair of words in a finite generating alphabet",
+      "id": "finite-word-encoding",
+      "lean_fragment": "            let letter : ℕ → Words := fun code =>\n              let i := code / 2\n              let generator : Words :=\n                if hi : i < rank then FreeGroup.of (some ⟨i, hi⟩) else stable\n              if code % 2 = 0 then generator else generator⁻¹\n            let evaluate : List ℕ → (Words ⧸ N) := fun word =>\n              QuotientGroup.mk' N ((word.map letter).prod)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the fixed quotient, the algorithm must halt on every pair of words in a finite generating alphabet and answer whether their images in $M_R$ are conjugate.",
+      "id": "conjugacy-decision-per-quotient",
+      "lean_fragment": "            ∃ decider : List ℕ × List ℕ → Bool,\n              Computable decider ∧\n                ∀ u v : List ℕ, decider (u, v) = true ↔\n                  ∃ conjugator : Words ⧸ N,\n                    conjugator * evaluate u * conjugator⁻¹ = evaluate v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cba4d81123529298c1345fad78930412fac3e219",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formulates the quotient question for every allowed base group and set of relators. For each fixed quotient it asks for a computable procedure that decides conjugacy on every pair of words.",
+      "credit": "Fırat Ateş posed the quotient question and proved the presentation equivalence with the explicit coset generator formula used here. His paper credits Lawson and Wallis for earlier work on the connection with HNN extensions.",
+      "motivation": "Ateş studies how imposing relations among coset generators changes a group built as a Zappa–Szép product. The final question of Problem Seven dot Four asks whether conjugacy remains decidable for the resulting quotients when the base group is a finitely generated free group.",
+      "statement": "For every choice of the data below and every set of relators $R\\subseteq F(X)$, does the conjugacy problem in $M_R$ admit a decision algorithm? For the fixed quotient, the algorithm must halt on every pair of words in a finite generating alphabet and answer whether their images in $M_R$ are conjugate.",
+      "title": "Decidability of conjugacy in quotients by coset-generator relators"
+    },
+    "zh": {
+      "contribution": "冻结命题量化所有允许的底群数据与关系集。对每个固定商群，它要求存在一个可计算程序，判定任意一对词在商群中的像是否共轭。",
+      "credit": "Fırat Ateş 提出商群子问，并证明带有显式陪集生成元公式的表示等价。论文将这一构造与 HNN 扩张之间联系的早期工作归功于 Lawson 和 Wallis。",
+      "motivation": "Ateş 研究对陪集生成元施加关系如何改变由 Zappa–Szép 乘积构造的群。第七点四题的末句询问，当底群为有限生成自由群时，所得商群的共轭问题是否可判定。",
+      "statement": "对以下每组数据和每个关系集合 $R\\subseteq F(X)$，商群 $M_R$ 的共轭问题是否可判定？对固定的商群，判定算法必须在有限生成字母表上的任意一对词上停机，并判定这两个词在 $M_R$ 中的像是否共轭。",
+      "title": "陪集生成元关系所定义的商群的共轭可判定性"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-190450-F816-ConjugacyIsDecidableInQuotientsByCosetRelators",
+  "review_scope": {
+    "boundary_cases": "m = 2 在范围内。秩为零时底群平凡，无法实现 m > 1。秩一时可取无限循环群及其任意指数大于一的子群。R 为空时恢复 HNN 扩张。即使商群中某些生成元变为单位元，同一字母表仍给出群的生成词。",
+    "correspondence": {
+      "conclusion": "给定全部数据及 R 后，存在可计算的布尔函数，对每对有限输入词都停机，且返回真恰当两词在 M_R 中的像共轭。共轭元在整个商群中取值。",
+      "correspondence": "在自由基和稳定字生成的自由群中，用 κ(t_i)⁻¹yt_i 替换编号为 i 的陪集生成元。HNN 关系和替换后 R 的并集生成正规闭包 N。商 Words/N 与 M_R 同构。自然数的商和余数给出有限有符号字母表的可计算编码，词的求值及共轭可沿同构传递。https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=6",
+      "definitions": "第 1 节式 (1)、(2)、(9) 给出右陪集状态、余循环、相对表示和由 κ 构造输出的方法。命题 2.1 以稳定字 y = x_H 给出 HNN 表示，并将 x_{Ha} 送至 κ(a)⁻¹ya。第 3 节定义 M_R 为 M 对 R 在整个 M 中的正规闭包所取的商。https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=5 https://arxiv.org/pdf/2612.18299v1#page=6",
+      "hypotheses": "任取有限自由秩及有限指数 m > 1、两个指数均为 m 的子群、它们之间的同构、归一化且对该同构等变的双射 κ，以及任意右横断集的编号。R 遍历陪集生成元上的自由群的全部子集。https://arxiv.org/pdf/2612.18299v1#page=18 https://arxiv.org/pdf/2612.18299v1#page=33",
+      "reviewer": "site-review-cjFteX9FpMwQPSipe3lCT22hwNeZnzqw88g_N_idcO0",
+      "scope": "审查对象为修订 1 的冻结 README 与 Target。原文量词依据第 7.4 题及其引用的商群定义展开。R 为空时包含前一句的 HNN 扩张，正文未为商群附加底群嵌入、约化正规形或特殊关系形状的前提。书面反例和固定上游声明按其各自的出处和适用范围核对。https://arxiv.org/pdf/2612.18299v1#page=33",
+      "source_statement": "Fırat Ateş，《Relations among coset generators in Zappa–Szép products》，arXiv:2612.18299v1，2026 年 12 月 11 日，第 7 节问题 7.4 末句，印刷页与 PDF 页均为 33。末句询问论文所研究的商群 M_R，承接前两句的共轭问题及有限秩自由底群、相同有限指数 m > 1 的设定。https://arxiv.org/pdf/2612.18299v1#page=33"
+    },
+    "dependencies": "Target 导入 Mathlib，以 FreeGroup、Subgroup.index、Subgroup.normalClosure、QuotientGroup.mk' 和 Computable 表示相应对象。数学对应使用 Ateş 的式 (9)、命题 2.1 和第 3 节商群定义。原实施目录的否定推导另用 Novikov–Boone 定理和自由积因子的嵌入。",
+    "domains": "G 是任意有限秩自由群。H 和 K 可以不同，也可以非正规。κ 是集合上的双射。R 可以为空、有限或无限。输入是有限词，可包含空词。判定器的存在性逐个固定商群量化。",
+    "nonvacuity": "取 G 为无限循环群，H = K 为指数 m 的子群，ρ 和 κ 均为恒等映射，横断集为 1,z,…,z^{m−1}。令全部陪集生成元为单位元后，稳定字被消去，所得商群为 G。词的指数和给出这个实例的共轭判定。",
+    "preparer": "site-publication-cba4d81123529298c1345fad78930412fac3e219",
+    "reviewer": "site-review-cjFteX9FpMwQPSipe3lCT22hwNeZnzqw88g_N_idcO0",
+    "source_sha256": "efb2b54cf6caacaf7acaa1dfe3e93db5f9bda43879d66cc1d2bedac918d93f3e",
+    "target_digest": "564a9e9f410908dd1b3dbe57596c95d2256a5c7e418d0a1dc6ac4270ec85c564"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fırat Ateş"
+    ],
+    "locator": "Section Seven, the final question of Problem Seven dot Four, page thirty-three",
+    "path": "README.md",
+    "prior_credit": "Fırat Ateş posed the quotient question and gave the equivalent HNN presentation used to specify the quotient.",
+    "revision": "cba4d81123529298c1345fad78930412fac3e219",
+    "sha256": "efb2b54cf6caacaf7acaa1dfe3e93db5f9bda43879d66cc1d2bedac918d93f3e"
+  },
+  "source_digest": "efb2b54cf6caacaf7acaa1dfe3e93db5f9bda43879d66cc1d2bedac918d93f3e",
+  "sources": {
+    "README.md": {
+      "sha256": "efb2b54cf6caacaf7acaa1dfe3e93db5f9bda43879d66cc1d2bedac918d93f3e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (rank m : ℕ), 1 < m →\n    let G := FreeGroup (Fin rank)\n    ∀ (H K : Subgroup G) (ρ : H ≃* K),\n      H.index = m → K.index = m →\n      ∀ (κ : G ≃ G), κ 1 = 1 →\n        (∀ (h : H) (g : G), κ ((h : G) * g) = (ρ h : G) * κ g) →\n        ∀ (t : Fin m → G),\n          (∀ g : G, ∃! i : Fin m, g * (t i)⁻¹ ∈ H) →\n          ∀ (R : Set (FreeGroup (Fin m))),\n            let Words := FreeGroup (Option (Fin rank))\n            let includeBase : G →* Words :=\n              FreeGroup.lift (fun i => FreeGroup.of (some i))\n            let stable : Words := FreeGroup.of none\n            let includeCosets : FreeGroup (Fin m) →* Words :=\n              FreeGroup.lift (fun i =>\n                (includeBase (κ (t i)))⁻¹ * stable * includeBase (t i))\n            let hnnRelators : Set Words :=\n              {w | ∃ h : H,\n                w = stable * includeBase (h : G) * stable⁻¹ * (includeBase (ρ h : G))⁻¹}\n            let N := Subgroup.normalClosure (hnnRelators ∪ (includeCosets '' R))\n            let letter : ℕ → Words := fun code =>\n              let i := code / 2\n              let generator : Words :=\n                if hi : i < rank then FreeGroup.of (some ⟨i, hi⟩) else stable\n              if code % 2 = 0 then generator else generator⁻¹\n            let evaluate : List ℕ → (Words ⧸ N) := fun word =>\n              QuotientGroup.mk' N ((word.map letter).prod)\n            ∃ decider : List ℕ × List ℕ → Bool,\n              Computable decider ∧\n                ∀ u v : List ℕ, decider (u, v) = true ↔\n                  ∃ conjugator : Words ⧸ N,\n                    conjugator * evaluate u * conjugator⁻¹ = evaluate v\n",
+    "state": "preparing",
+    "target_digest": "564a9e9f410908dd1b3dbe57596c95d2256a5c7e418d0a1dc6ac4270ec85c564"
+  },
+  "target_id": "proposition"
+}
